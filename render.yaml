@@ -1,0 +1,17 @@
+# Render Blueprint: free static site for the portfolio
+services:
+  - type: web
+    name: sumitmakker
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # single-page app: let React Router handle /contact and old links
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
