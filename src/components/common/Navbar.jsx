@@ -1,115 +1,108 @@
-import React, { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { socials } from '../../data'
+
+const sections = [
+  { label: 'Work', id: 'work' },
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Skills', id: 'skills' },
+]
 
 export default function Navbar() {
-  const [hidden, setHidden] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const pageLinks = [
-    { label: "Home", link: "/" },
-    { label: "Projects", link: "/projects" },
-    { label: "About", link: "/about" },
-    { label: "Contact", link: "/contact" },
-  ];
-
-  const socialMediaLinks = [
-    { icon: "pi pi-linkedin", link: "https://www.linkedin.com/in/sumit-makker" },
-    { icon: "pi pi-instagram", link: "https://www.instagram.com/sumit__makker" },
-  ];
-
-  const PageLink = ({ item }) => (
-    <NavLink
-      to={item.link}
-      className={({ isActive }) =>
-        `text-[16px] md:text-[18px] transition-colors duration-300 ${
-          isActive
-            ? "!text-[#F8F7F9] font-bold"
-            : "!text-[#A9A9A9] font-normal hover:!text-[#F8F7F9] hover:font-bold"
-        }`
-      }
-      onClick={() => setMenuOpen(false)} // close menu on mobile click
-    >
-      {item.label}
-    </NavLink>
-  );
-
-  const SocialMediaLink = ({ item }) => (
-    <a
-      href={item.link}
-      target="_blank"
-      rel="noreferrer"
-      className={`!font-normal !text-[#A9A9A9] text-[18px] hover:!text-[#F8F7F9] ${item.icon}`}
-    ></a>
-  );
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeId, setActiveId] = useState('')
+  const { pathname, hash } = useLocation()
+  const onHome = pathname === '/'
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 90) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  // highlight the section currently in view
+  useEffect(() => {
+    if (!onHome) { setActiveId(''); return }
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => e.isIntersecting && setActiveId(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    const watched = ['top', ...sections.map(s => s.id)].map(id => document.getElementById(id)).filter(Boolean)
+    watched.forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [onHome])
+
+  useEffect(() => setMenuOpen(false), [pathname, hash])
+
+  const linkClass = id =>
+    `rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300 ${
+      activeId === id ? 'bg-surface-2 text-fg shadow-[inset_0_0_0_1px_var(--color-line)]' : 'text-muted hover:text-fg'
+    }`
 
   return (
-    <nav
-      className={`${!hidden && "shadow-[0_1px_12px_rgba(255,255,255,0.2)] lg:shadow-[0_1px_20px_rgba(255,255,255,0.2)]"}
-        py-4 md:py-6 fixed top-0 left-0 w-full z-50
-        bg-[#1F1F1F] transition-transform duration-500
-        ${hidden ? "-translate-y-full" : "translate-y-0"}
-      `}
-    >
-      <div className="flex items-center justify-between max-w-[90%] md:max-w-[85%] lg:max-w-[70%] xl:max-w-[60%] mx-auto">
-        {/* Logo */}
-        <img alt="logo" className="w-[100px] md:w-[120px]" />
+    <header className='fixed inset-x-0 top-0 z-50 px-4 pt-4'>
+      <nav
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 md:px-5 transition-all duration-500 ${
+          scrolled || menuOpen
+            ? 'border-line bg-bg/75 backdrop-blur-xl shadow-[0_10px_40px_-12px_rgba(0,0,0,0.7)]'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <Link to='/#top' className='flex items-center gap-2.5' aria-label='Sumit Makker, back to top'>
+          <span className='grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-bg'>SM</span>
+          <span className='hidden sm:block font-semibold tracking-tight'>Sumit Makker</span>
+        </Link>
 
-        {/* Desktop menu */}
-        <div className="hidden md:flex items-center gap-10 lg:gap-14">
-          {/* Page Links */}
-          <div className="flex gap-6 lg:gap-14">
-            {pageLinks.map((item, i) => (
-              <PageLink key={i} item={item} />
-            ))}
-          </div>
-
-          {/* Separator */}
-          <div className="border-l border-[#A9A9A9] h-6" />
-
-          {/* Social Media */}
-          <div className="flex items-center gap-6 lg:gap-10">
-            {socialMediaLinks.map((item, i) => (
-              <SocialMediaLink key={i} item={item} />
-            ))}
-          </div>
+        <div className='hidden md:flex items-center gap-1 rounded-full border border-line bg-surface/60 p-1'>
+          {sections.map(s => (
+            <Link key={s.id} to={`/#${s.id}`} className={linkClass(s.id)}>{s.label}</Link>
+          ))}
         </div>
 
-        {/* Mobile Hamburger */}
-        <button
-          className="md:hidden text-[#F8F7F9] text-2xl"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? "✖" : "☰"}
-        </button>
-      </div>
-
-      {/* Mobile menu dropdown */}
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-6 bg-[#1F1F1F] border-t border-[#333]">
-          {pageLinks.map((item, i) => (
-            <PageLink key={i} item={item} />
+        <div className='hidden md:flex items-center gap-4'>
+          {socials.map(item => (
+            <a key={item.label} href={item.link} target='_blank' rel='noreferrer' aria-label={item.label} className='text-subtle transition-colors hover:text-fg'>
+              <i className={item.icon} />
+            </a>
           ))}
+          <Link
+            to='/contact'
+            className={`ml-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${pathname === '/contact' ? 'bg-accent text-bg' : 'bg-fg text-bg hover:bg-white'}`}
+          >
+            Contact
+          </Link>
+        </div>
 
-          <div className="flex items-center gap-6">
-            {socialMediaLinks.map((item, i) => (
-              <SocialMediaLink key={i} item={item} />
+        <button
+          className='md:hidden grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-fg'
+          onClick={() => setMenuOpen(open => !open)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+        >
+          <i className={`pi ${menuOpen ? 'pi-times' : 'pi-bars'}`} />
+        </button>
+      </nav>
+
+      {menuOpen && (
+        <div className='md:hidden mx-auto mt-2 max-w-6xl rounded-2xl border border-line bg-bg/95 p-3 backdrop-blur-xl'>
+          {sections.map(s => (
+            <Link key={s.id} to={`/#${s.id}`} className={`block rounded-xl px-4 py-3 text-base font-medium ${activeId === s.id ? 'bg-surface-2 text-fg' : 'text-muted'}`}>
+              {s.label}
+            </Link>
+          ))}
+          <Link to='/contact' className='mt-2 block rounded-xl bg-fg px-4 py-3 text-center font-semibold text-bg'>Contact</Link>
+          <div className='mt-3 flex items-center justify-center gap-6 border-t border-line pt-4 pb-1'>
+            {socials.map(item => (
+              <a key={item.label} href={item.link} target='_blank' rel='noreferrer' aria-label={item.label} className='text-lg text-muted'>
+                <i className={item.icon} />
+              </a>
             ))}
           </div>
         </div>
       )}
-    </nav>
-  );
+    </header>
+  )
 }

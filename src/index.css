@@ -1,47 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-:root {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  color: #F8F7F9;
-  background-color: #1F1F1F;
-  font-synthesis: none;
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: #0b0b10;
+  --color-surface: #12121a;
+  --color-surface-2: #191923;
+  --color-line: #24242f;
+  --color-fg: #f4f4f7;
+  --color-muted: #a3a3b6;
+  --color-subtle: #6e6e82;
+  --color-accent: #8b7cff;
+  --color-accent-2: #5eead4;
 }
 
-body{
-  font-family: "Poppins", sans-serif;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   margin: 0;
-  
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.home-header-msm-hidden{
-  display: block;
+button:not(:disabled),
+[role='button'] {
+  cursor: pointer;
 }
 
-.home-header-msm-block{
-  display: none;
+::selection {
+  background: #8b7cff55;
 }
 
-@media (min-width : 400px) {
-  .home-header-msm-hidden{
-    display: none;
-  }
-
-  .home-header-msm-block{
-    display: block;
-  }
+.text-gradient {
+  background: linear-gradient(90deg, #c4b5fd 0%, #8b7cff 45%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes floatUpDown {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-20px); /* adjust height */
-  }
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #ffffff0a 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff0a 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
 }
 
-.float-animation {
-  animation: floatUpDown 2s ease-in-out infinite;
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 #5eead488; }
+  50% { box-shadow: 0 0 0 6px #5eead400; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes buddy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6%); }
+}
+
+.buddy-float {
+  animation: buddy-float 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy-float { animation: none; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .pulse-dot { animation: none; }
 }
