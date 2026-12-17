@@ -1,21 +1,21 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React from "react";
-import Home from "./pages/home";
-import DefaultLayout from "./components/layouts/DefaultLayout";
-import 'primeicons/primeicons.css';
-import About from "./pages/about";
-import Projects from "./pages/projects";
-import Contact from "./pages/contact";
+import React from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import 'primeicons/primeicons.css'
+import DefaultLayout from './components/layouts/DefaultLayout'
+import Home from './pages/home'
+import Contact from './pages/contact'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<DefaultLayout />}>
-          <Route key={'home'} path="" element={<Home />} />
-          <Route key={'projects'} path="/projects" element={<Projects />} />
-          <Route key={'about'} path="/about" element={<About />} />
-          <Route key={'contact'} path="/contact" element={<Contact />} />
+        <Route path='/' element={<DefaultLayout />}>
+          <Route index element={<Home />} />
+          <Route path='contact' element={<Contact />} />
+          {/* Old pages now live as sections on the home page */}
+          <Route path='projects' element={<Navigate to='/#work' replace />} />
+          <Route path='about' element={<Navigate to='/#about' replace />} />
+          <Route path='*' element={<Navigate to='/' replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
