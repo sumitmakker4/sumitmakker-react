@@ -6,6 +6,7 @@ import Button from '../components/ui/Button'
 import SectionHeading from '../components/ui/SectionHeading'
 import SkillGroups from '../components/ui/SkillGroups'
 import ExperienceList from '../components/ui/ExperienceList'
+import usePageMeta from '../hooks/usePageMeta'
 
 function CodeCard() {
   const k = 'text-[#c4b5fd]'
@@ -146,6 +147,12 @@ function About() {
 }
 
 export default function Home() {
+  usePageMeta({
+    title: 'Sumit Makker · Full Stack Developer (React, Django & AI)',
+    description: 'Sumit Makker is a full stack developer at Lyxel & Flamingo building fast web apps and AI-powered products with React, Next.js, Python and Django. See projects, experience and contact.',
+    path: '/',
+  })
+
   return (
     <div className='flex flex-col gap-28 md:gap-36'>
 
@@ -160,7 +167,9 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={80} as='h1' className='mt-6 text-[40px] leading-[1.06] sm:text-6xl lg:text-[60px] xl:text-[64px] font-extrabold tracking-[-0.035em]'>
-            Hi, I'm Sumit.<br />
+            <span className='mb-3 block text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-muted'>
+              Hi, I'm <span className='text-fg'>Sumit Makker</span> 👋
+            </span>
             I build web apps<br />from <span className='text-gradient whitespace-nowrap'>UI to API.</span>
           </Reveal>
 
