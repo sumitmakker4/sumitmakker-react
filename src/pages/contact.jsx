@@ -2,8 +2,15 @@ import React, { useState } from 'react'
 import { profile, socials } from '../data'
 import CustomInput from '../components/ui/CustomInput'
 import Reveal from '../components/ui/Reveal'
+import usePageMeta from '../hooks/usePageMeta'
 
 export default function Contact() {
+  usePageMeta({
+    title: 'Contact Sumit Makker · Full Stack Developer',
+    description: 'Get in touch with Sumit Makker, full stack developer, about projects, roles or collaborations.',
+    path: '/contact',
+  })
+
   const [contactInfo, setContactInfo] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
