@@ -7,6 +7,7 @@ import SectionHeading from '../components/ui/SectionHeading'
 import SkillGroups from '../components/ui/SkillGroups'
 import ExperienceList from '../components/ui/ExperienceList'
 import usePageMeta from '../hooks/usePageMeta'
+import RotatingWord from '../components/ui/RotatingWord'
 
 function CodeCard() {
   const k = 'text-[#c4b5fd]'
@@ -170,7 +171,13 @@ export default function Home() {
             <span className='mb-3 block text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-[-0.02em] text-muted'>
               Hi, I'm <span className='text-fg'>Sumit Makker</span> 👋
             </span>
-            I build web apps<br />from <span className='text-gradient whitespace-nowrap'>UI to API.</span>
+            <span className='sr-only'>I build web apps, AI products, dashboards and mobile apps, from UI to API.</span>
+            <span aria-hidden='true'>
+              I build{' '}
+              <RotatingWord words={['web apps', 'AI products', 'dashboards', 'mobile apps']} wordClassName='text-gradient pb-[0.08em]' />
+              <br />
+              from UI to <span className='relative whitespace-nowrap'>API.<span className='absolute -bottom-1 left-0 h-[0.09em] w-[calc(100%-0.3em)] rounded-full bg-gradient-to-r from-accent to-accent-2' /></span>
+            </span>
           </Reveal>
 
           <Reveal delay={160} as='p' className='mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-muted'>
